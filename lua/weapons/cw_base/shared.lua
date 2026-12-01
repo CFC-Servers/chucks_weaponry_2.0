@@ -98,7 +98,6 @@ if CLIENT then
 	include("cl_hud.lua")
 	include("cl_hooks.lua")
 	include("cl_umsgs.lua")
-	include("cl_cvars.lua")
 	include("cl_render.lua")
 	
 	SWEP.CustomizePos = Vector(5.488, -1.627, -1.821)
