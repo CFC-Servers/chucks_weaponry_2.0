@@ -1,0 +1,41 @@
+name: Deploy to Workshop
+
+on:
+  workflow_dispatch:
+    inputs:
+      changelog:
+        type: string
+        required: false
+        default: "Deployment via Github to latest changes"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          path: source
+
+      # Only what's listed here ends up in the addon; gmod-upload packs project/ as is
+      - name: Stage addon content
+        run: |
+          mkdir -p project
+          mv -v source/addon.json project/
+          mv -v source/materials project/
+          mv -v source/models project/
+          mv -v source/particles project/
+          mv -v source/resource project/
+          mv -v source/sound project/
+          rm -rf source
+
+      - uses: CFC-Servers/gmod-upload@master
+        with:
+          id: TODO_WORKSHOP_ID
+          changelog: ${{ inputs.changelog }}
+          # Use the repo's addon.json (title, type, tags) instead of the action's generated one
+          config: addon.json
+        env:
+          STEAM_USERNAME: ${{ secrets.WORKSHOP_UPLOADER_USERNAME }}
+          STEAM_PASSWORD: ${{ secrets.WORKSHOP_UPLOADER_PASSWORD }}

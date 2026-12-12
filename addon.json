@@ -1,9 +1,18 @@
 {
-  "title": "Customizable Weaponry 2.0",
-  "type": "weapon",
+  "title": "CFC CW2 Content",
+  "type": "servercontent",
   "tags": [
     "fun",
     "realism"
   ],
-  "ignore": []
+  "ignore": [
+    ".git*",
+    ".github/*",
+    "assets/*",
+    "build/*",
+    "lua/*",
+    "*.gma",
+    "Makefile",
+    "README.md"
+  ]
 }
