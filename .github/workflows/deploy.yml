@@ -32,7 +32,7 @@ jobs:
 
       - uses: CFC-Servers/gmod-upload@master
         with:
-          id: TODO_WORKSHOP_ID
+          id: 3855138993
           changelog: ${{ inputs.changelog }}
           # Use the repo's addon.json (title, type, tags) instead of the action's generated one
           config: addon.json
